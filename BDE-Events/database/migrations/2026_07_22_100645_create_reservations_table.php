@@ -9,13 +9,24 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
-    {
-        Schema::create('reservations', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
-    }
+   public function up(): void
+{
+    Schema::create('reservations', function (Blueprint $table) {
+        $table->id();
+
+        $table->foreignId('user_id')
+              ->constrained()
+              ->cascadeOnDelete();
+
+        $table->foreignId('event_id')
+              ->constrained()
+              ->cascadeOnDelete();
+
+        $table->string('reservation_number')->unique();
+
+        $table->timestamps();
+    });
+}
 
     /**
      * Reverse the migrations.
