@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Événements</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<header class="bg-blue-600 text-white shadow">
+
+    <div class="max-w-7xl mx-auto px-8 py-6 flex justify-between items-center">
+
+        <h1 class="text-3xl font-bold">
+            🎓 BDE Events
+        </h1>
+
+        <h2 class="text-xl">
+            Liste des événements
+        </h2>
+
+    </div>
+
+</header>
+
+<div class="max-w-7xl mx-auto py-10 px-6">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        @forelse($events as $event)
+
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+
+            <div class="flex justify-between items-start">
+
+                <div>
+
+                    <h2 class="text-2xl font-bold">
+                        {{ $event->title }}
+                    </h2>
+
+                    <p class="text-gray-500 mt-2">
+                        {{ $event->description }}
+                    </p>
+
+                </div>
+
+                <span class="bg-green-100 text-green-700 px-4 py-2 rounded-full font-bold">
+                    {{ $event->price }} DH
+                </span>
+
+            </div>
+
+            <div class="mt-6 space-y-3">
+
+                <p>📅 <strong>Date :</strong> {{ $event->date }}</p>
+
+                <p>🕒 <strong>Heure :</strong> {{ $event->time }}</p>
+
+                <p>📍 <strong>Lieu :</strong> {{ $event->location }}</p>
+
+                <p>👥 <strong>Capacité :</strong> {{ $event->capacity }}</p>
+
+            </div>
+
+            <div class="mt-8">
+
+                <button
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold">
+                    S'inscrire
+                </button>
+
+            </div>
+
+        </div>
+
+        @empty
+
+        <div class="col-span-2 text-center bg-white rounded-2xl p-12 shadow">
+
+            <h2 class="text-2xl font-bold">
+                Aucun événement disponible.
+            </h2>
+
+        </div>
+
+        @endforelse
+
+    </div>
+
+</div>
+
+</body>
+</html>
