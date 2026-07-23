@@ -14,15 +14,28 @@
 
     <div class="max-w-7xl mx-auto px-8 py-6 flex justify-between items-center">
 
+    <div>
         <h1 class="text-3xl font-bold">
-            BDE Events
+            🎓 BDE Events
         </h1>
 
-        <h2 class="text-xl">
+        <p class="text-blue-100">
             Liste des événements
-        </h2>
-
+        </p>
     </div>
+
+    <form action="{{ route('logout') }}" method="POST">
+        @csrf
+
+        <button
+            type="submit"
+            class="bg-red-600 hover:bg-red-700 px-5 py-2 rounded-lg text-white font-semibold">
+            Déconnexion
+        </button>
+
+    </form>
+
+</div>
 
 </header>
 
