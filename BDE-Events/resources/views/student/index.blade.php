@@ -15,7 +15,7 @@
     <div class="max-w-7xl mx-auto px-8 py-6 flex justify-between items-center">
 
         <h1 class="text-3xl font-bold">
-            🎓 BDE Events
+            BDE Events
         </h1>
 
         <h2 class="text-xl">
@@ -31,7 +31,17 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
 
         @forelse($events as $event)
+@if(session('success'))
+    <div class="bg-green-100 border border-green-300 text-green-700 px-4 py-3 rounded-lg mb-6">
+        {{ session('success') }}
+    </div>
+@endif
 
+@if(session('error'))
+    <div class="bg-red-100 border border-red-300 text-red-700 px-4 py-3 rounded-lg mb-6">
+        {{ session('error') }}
+    </div>
+@endif
         <div class="bg-white rounded-2xl shadow-lg p-6">
 
             <div class="flex justify-between items-start">
@@ -68,10 +78,15 @@
 
             <div class="mt-8">
 
-                <button
-                    class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold">
-                    S'inscrire
-                </button>
+               <form action="{{ route('reservations.store', $event) }}" method="POST">
+    @csrf
+
+    <button
+        type="submit"
+        class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold">
+        S'inscrire
+    </button>
+</form>
 
             </div>
 
