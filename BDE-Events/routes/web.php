@@ -1,9 +1,40 @@
 <?php
-use App\Http\Controllers\EventController;
+
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\EventController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\ReservationController;
+
+/*
+|--------------------------------------------------------------------------
+| Authentication
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+/*
+|--------------------------------------------------------------------------
+| Student
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/events', [StudentController::class, 'index'])
+    ->name('student.events');
+
+Route::post('/events/{event}/reserve', [ReservationController::class, 'store'])
+    ->name('reservations.store');
+
+/*
+|--------------------------------------------------------------------------
+| Admin
+|--------------------------------------------------------------------------
+*/
+
 Route::middleware('isAdmin')->group(function () {
 
     Route::get('/admin/dashboard', [AdminController::class, 'dashboard'])
@@ -17,9 +48,4 @@ Route::middleware('isAdmin')->group(function () {
 
     Route::post('/admin/events', [EventController::class, 'store'])
         ->name('events.store');
-
 });
- Route::get('/events', [StudentController::class, 'index'])
-    ->name('student.events');
-Route::post('/events/{event}/reserve', [ReservationController::class, 'store'])
-    ->name('reservations.store');
