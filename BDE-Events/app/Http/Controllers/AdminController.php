@@ -2,12 +2,24 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Event;
+use App\Models\Reservation;
+use App\Models\User;
 
 class AdminController extends Controller
 {
     public function dashboard()
     {
-        return view('admin.dashboard');
+        $eventsCount = Event::count();
+
+        $reservationsCount = Reservation::count();
+
+        $studentsCount = User::where('role', 'student')->count();
+
+        return view('admin.dashboard', compact(
+            'eventsCount',
+            'reservationsCount',
+            'studentsCount'
+        ));
     }
 }

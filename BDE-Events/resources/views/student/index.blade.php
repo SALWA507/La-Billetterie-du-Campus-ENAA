@@ -8,41 +8,41 @@
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body class="bg-gray-100">
+<body class="bg-slate-950 text-white">
 
-<!-- Header -->
-<header class="bg-blue-600 text-white shadow">
+<header class="bg-slate-900 border-b border-slate-800 shadow-lg">
 
     <div class="max-w-7xl mx-auto px-8 py-6 flex justify-between items-center">
 
         <div>
-            <h1 class="text-3xl font-bold">
+            <h1 class="text-3xl font-bold bg-gradient-to-r from-violet-500 to-pink-500 bg-clip-text text-transparent">
                 🎓 BDE Events
             </h1>
 
-            <p class="text-blue-100">
+            <p class="text-slate-400">
                 Liste des événements
             </p>
         </div>
 
-       <div class="flex items-center gap-4">
+        <div class="flex items-center gap-4">
 
-    <a href="{{ route('tickets.index') }}"
-       class="bg-white text-blue-600 hover:bg-gray-100 px-5 py-2 rounded-lg font-semibold">
-        🎫 Mes Billets
-    </a>
+            <a href="{{ route('tickets.index') }}"
+               class="bg-gradient-to-r from-violet-600 to-pink-600 text-white hover:opacity-90 px-5 py-2 rounded-xl font-semibold transition">
+                Mes Billets
+            </a>
 
-    <form action="{{ route('logout') }}" method="POST">
-        @csrf
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
 
-        <button
-            type="submit"
-            class="bg-red-600 hover:bg-red-700 px-5 py-2 rounded-lg text-white font-semibold">
-            Déconnexion
-        </button>
-    </form>
+                <button
+                    type="submit"
+                    class="bg-red-600 hover:bg-red-700 px-5 py-2 rounded-xl text-white font-semibold transition">
+                    Déconnexion
+                </button>
 
-</div>
+            </form>
+
+        </div>
 
     </div>
 
@@ -50,15 +50,14 @@
 
 <div class="max-w-7xl mx-auto py-10 px-6">
 
-    {{-- Messages --}}
     @if(session('success'))
-        <div class="mb-6 bg-green-100 border border-green-300 text-green-700 px-5 py-4 rounded-xl shadow">
+        <div class="mb-6 bg-emerald-500/20 border border-emerald-500 text-emerald-300 px-5 py-4 rounded-xl">
             {{ session('success') }}
         </div>
     @endif
 
     @if(session('error'))
-        <div class="mb-6 bg-red-100 border border-red-300 text-red-700 px-5 py-4 rounded-xl shadow">
+        <div class="mb-6 bg-red-500/20 border border-red-500 text-red-300 px-5 py-4 rounded-xl">
             {{ session('error') }}
         </div>
     @endif
@@ -67,82 +66,88 @@
 
         @forelse($events as $event)
 
-            <div class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl shadow-xl p-6">
 
-                <div class="flex justify-between items-start">
+            <div class="flex justify-between items-start">
 
-                    <div>
+                <div>
 
-                        <h2 class="text-2xl font-bold text-gray-800">
-                            {{ $event->title }}
-                        </h2>
+                    <h2 class="text-2xl font-bold text-white">
+                        {{ $event->title }}
+                    </h2>
 
-                        <p class="text-gray-500 mt-2">
-                            {{ $event->description }}
-                        </p>
-
-                    </div>
-
-                    <span class="bg-green-100 text-green-700 px-4 py-2 rounded-full font-bold">
-                        {{ number_format($event->price, 2) }} DH
-                    </span>
-
-                </div>
-
-                <div class="mt-6 space-y-3 text-gray-700">
-
-                    <p>
-                        📅 <strong>Date :</strong>
-                        {{ $event->date }}
-                    </p>
-
-                    <p>
-                        🕒 <strong>Heure :</strong>
-                        {{ $event->time }}
-                    </p>
-
-                    <p>
-                        📍 <strong>Lieu :</strong>
-                        {{ $event->location }}
-                    </p>
-
-                    <p>
-                        👥 <strong>Capacité :</strong>
-                        {{ $event->capacity }}
+                    <p class="text-slate-400 mt-2">
+                        {{ $event->description }}
                     </p>
 
                 </div>
 
-                <div class="mt-8">
+                <span class="bg-gradient-to-r from-violet-600 to-pink-600 text-white px-4 py-2 rounded-full font-bold">
+                    {{ number_format($event->price,2) }} DH
+                </span>
 
-                    <form action="{{ route('reservations.store', $event) }}" method="POST">
-                        @csrf
+            </div>
 
-                        <button
-                            type="submit"
-                            class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold transition">
-                            S'inscrire
-                        </button>
+            <hr class="my-5 border-slate-700">
 
-                    </form>
+            <div class="space-y-4">
 
+                <div class="flex justify-between">
+                    <span class="text-slate-400"> Date</span>
+                    <span>{{ $event->date }}</span>
+                </div>
+
+                <div class="flex justify-between">
+                    <span class="text-slate-400">Heure</span>
+                    <span>{{ $event->time }}</span>
+                </div>
+
+                <div class="flex justify-between">
+                    <span class="text-slate-400"> Lieu</span>
+                    <span>{{ $event->location }}</span>
+                </div>
+
+                <div class="flex justify-between">
+                    <span class="text-slate-400"> Capacité</span>
+                    <span>{{ $event->capacity }}</span>
                 </div>
 
             </div>
+
+            <div class="mt-8">
+
+                <form action="{{ route('reservations.store', $event) }}" method="POST">
+                    @csrf
+
+                    <button
+                        type="submit"
+                        class="w-full py-3 rounded-xl font-bold text-white bg-gradient-to-r from-violet-600 to-pink-600 hover:opacity-90 transition">
+                         S'inscrire
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
 
         @empty
 
-            <div class="col-span-2">
+        <div class="col-span-2">
 
-                <div class="bg-white rounded-2xl shadow-lg p-12 text-center">
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl py-16 text-center">
 
-                    <h2 class="text-2xl font-bold text-gray-700">
-                        Aucun événement disponible.
-                    </h2>
+                <h2 class="text-3xl font-bold text-white">
+                    Aucun événement disponible
+                </h2>
 
-                </div>
+                <p class="text-slate-400 mt-3">
+                    Revenez plus tard.
+                </p>
 
             </div>
+
+        </div>
 
         @endforelse
 

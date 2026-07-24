@@ -8,27 +8,27 @@
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body class="bg-gray-100">
+<body class="bg-slate-950 text-white">
 
-<header class="bg-blue-600 text-white shadow">
+<header class="bg-slate-900 border-b border-slate-800 shadow-lg">
 
     <div class="max-w-7xl mx-auto flex justify-between items-center px-8 py-6">
 
         <div>
 
-            <h1 class="text-3xl font-bold">
-                🎫 Mes Billets
+            <h1 class="text-3xl font-bold bg-gradient-to-r from-violet-500 to-pink-500 bg-clip-text text-transparent">
+                 Mes Billets
             </h1>
 
-            <p class="text-blue-100">
+            <p class="text-slate-400 mt-1">
                 Retrouvez toutes vos réservations
             </p>
 
         </div>
 
         <a href="{{ route('student.events') }}"
-           class="bg-white text-blue-600 px-5 py-2 rounded-lg font-semibold hover:bg-gray-100">
-            ← Retour aux événements
+           class="bg-gradient-to-r from-violet-600 to-pink-600 hover:opacity-90 text-white px-5 py-3 rounded-xl font-semibold transition">
+            ← Retour
         </a>
 
     </div>
@@ -39,55 +39,76 @@
 
     @forelse($reservations as $reservation)
 
-    <div class="bg-white rounded-2xl shadow-lg mb-8 overflow-hidden">
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl shadow-xl mb-8 overflow-hidden">
 
-        <div class="bg-blue-600 text-white px-6 py-4">
+        <div class="bg-gradient-to-r from-violet-600 to-pink-600 px-6 py-5">
 
-            <h2 class="text-2xl font-bold">
-                {{ $reservation->event->title }}
-            </h2>
+            <div class="flex justify-between items-center">
+
+                <h2 class="text-2xl font-bold text-white">
+                    {{ $reservation->event->title }}
+                </h2>
+
+                <span class="bg-white/20 px-4 py-2 rounded-full font-bold">
+                    Billet
+                </span>
+
+            </div>
 
         </div>
 
-        <div class="p-6 space-y-4">
 
-            <div class="flex justify-between">
-                <span>👤 Étudiant</span>
-                <span class="font-semibold">
-                    {{ $reservation->user->name }}
-                </span>
+
+        <div class="p-6">
+
+            <div class="space-y-5">
+
+                <div class="flex justify-between border-b border-slate-800 pb-3">
+                    <span class="text-slate-400">Étudiant</span>
+                    <span class="font-semibold text-white">
+                        {{ $reservation->user->name }}
+                    </span>
+                </div>
+
+                <div class="flex justify-between border-b border-slate-800 pb-3">
+                    <span class="text-slate-400"> Date</span>
+                    <span class="font-semibold text-white">
+                        {{ $reservation->event->date }}
+                    </span>
+                </div>
+
+                <div class="flex justify-between border-b border-slate-800 pb-3">
+                    <span class="text-slate-400"> Heure</span>
+                    <span class="font-semibold text-white">
+                        {{ $reservation->event->time }}
+                    </span>
+                </div>
+
+                <div class="flex justify-between border-b border-slate-800 pb-3">
+                    <span class="text-slate-400"> Lieu</span>
+                    <span class="font-semibold text-white">
+                        {{ $reservation->event->location }}
+                    </span>
+                </div>
+
+                <div class="flex justify-between pb-2">
+                    <span class="text-slate-400"> Prix</span>
+                    <span class="font-semibold text-white">
+                        {{ number_format($reservation->event->price,2) }} DH
+                    </span>
+                </div>
+
             </div>
 
-            <div class="flex justify-between">
-                <span>📅 Date</span>
-                <span class="font-semibold">
-                    {{ $reservation->event->date }}
-                </span>
-            </div>
+     
 
-            <div class="flex justify-between">
-                <span>🕒 Heure</span>
-                <span class="font-semibold">
-                    {{ $reservation->event->time }}
-                </span>
-            </div>
+            <div class="mt-8 bg-slate-800 border border-violet-500 rounded-2xl p-6 text-center">
 
-            <div class="flex justify-between">
-                <span>📍 Lieu</span>
-                <span class="font-semibold">
-                    {{ $reservation->event->location }}
-                </span>
-            </div>
-
-            <hr>
-
-            <div class="bg-green-100 rounded-xl p-4 text-center">
-
-                <p class="text-green-700 font-bold">
+                <p class="text-violet-300 uppercase tracking-widest text-sm">
                     Numéro de réservation
                 </p>
 
-                <h3 class="text-2xl font-bold text-green-800 mt-2">
+                <h3 class="text-3xl font-extrabold text-white mt-3 tracking-wider">
                     {{ $reservation->reservation_number }}
                 </h3>
 
@@ -99,15 +120,20 @@
 
     @empty
 
-    <div class="bg-white rounded-2xl shadow-lg p-12 text-center">
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl py-16 text-center">
 
-        <h2 class="text-3xl font-bold text-gray-700">
+        <h2 class="text-3xl font-bold text-white">
             Aucun billet trouvé
         </h2>
 
-        <p class="text-gray-500 mt-3">
+        <p class="text-slate-400 mt-3">
             Vous n'avez encore réservé aucun événement.
         </p>
+
+        <a href="{{ route('student.events') }}"
+           class="inline-block mt-8 bg-gradient-to-r from-violet-600 to-pink-600 hover:opacity-90 text-white px-8 py-3 rounded-xl font-semibold transition">
+            Voir les événements
+        </a>
 
     </div>
 

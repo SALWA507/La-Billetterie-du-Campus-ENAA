@@ -8,33 +8,31 @@
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body class="bg-gray-100">
+<body class="bg-slate-950 text-white">
 
-<div class="max-w-3xl mx-auto py-10">
+<div class="max-w-3xl mx-auto py-10 px-6">
 
-    <div class="bg-white shadow-lg rounded-2xl overflow-hidden">
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden">
 
-        <!-- Header -->
-        <div class="bg-blue-600 text-white px-8 py-6">
+        <div class="bg-gradient-to-r from-violet-700 to-pink-600 px-8 py-6">
 
-            <h1 class="text-3xl font-bold">
-                Créer un événement
+            <h1 class="text-3xl font-bold text-white">
+                 Créer un événement
             </h1>
 
-            <p class="mt-2 text-blue-100">
+            <p class="mt-2 text-violet-100">
                 Remplissez les informations de votre événement.
             </p>
 
         </div>
 
-        <!-- Form -->
         <div class="p-8">
 
             @if ($errors->any())
 
-                <div class="bg-red-100 border border-red-300 text-red-700 p-4 rounded-lg mb-6">
+                <div class="bg-red-500/20 border border-red-500 text-red-300 p-4 rounded-xl mb-6">
 
-                    <ul class="list-disc ml-5">
+                    <ul class="list-disc ml-5 space-y-1">
 
                         @foreach ($errors->all() as $error)
 
@@ -52,10 +50,9 @@
 
                 @csrf
 
-                <!-- Titre -->
                 <div class="mb-5">
 
-                    <label class="block font-semibold mb-2">
+                    <label class="block text-slate-300 font-semibold mb-2">
                         Titre
                     </label>
 
@@ -63,88 +60,83 @@
                         type="text"
                         name="title"
                         value="{{ old('title') }}"
-                        class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
                         placeholder="Ex : Soirée d'intégration"
+                        class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500"
                     >
 
                 </div>
 
-                <!-- Description -->
                 <div class="mb-5">
 
-                    <label class="block font-semibold mb-2">
+                    <label class="block text-slate-300 font-semibold mb-2">
                         Description
                     </label>
 
                     <textarea
                         name="description"
                         rows="4"
-                        class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
                         placeholder="Décrivez votre événement..."
+                        class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-500"
                     >{{ old('description') }}</textarea>
 
                 </div>
 
                 <div class="grid md:grid-cols-2 gap-5">
 
-                    <!-- Date -->
                     <div>
 
-                        <label class="block font-semibold mb-2">
-                            Date
+                        <label class="block text-slate-300 font-semibold mb-2">
+                             Date
                         </label>
 
                         <input
                             type="date"
                             name="date"
                             value="{{ old('date') }}"
-                            class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500"
                         >
 
                     </div>
 
-                    <!-- Heure -->
                     <div>
 
-                        <label class="block font-semibold mb-2">
-                            Heure
+                        <label class="block text-slate-300 font-semibold mb-2">
+                             Heure
                         </label>
 
                         <input
                             type="time"
                             name="time"
                             value="{{ old('time') }}"
-                            class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-500"
                         >
 
                     </div>
 
                 </div>
 
-                <!-- Lieu -->
                 <div class="mt-5">
 
-                    <label class="block font-semibold mb-2">
-                        Lieu
+                    <label class="block text-slate-300 font-semibold mb-2">
+                         Lieu
                     </label>
 
                     <input
                         type="text"
                         name="location"
                         value="{{ old('location') }}"
-                        class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
                         placeholder="Ex : Campus ENAA"
+                        class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500"
                     >
 
                 </div>
 
                 <div class="grid md:grid-cols-2 gap-5 mt-5">
 
-                    <!-- Prix -->
                     <div>
 
-                        <label class="block font-semibold mb-2">
-                            Prix (DH)
+                        <label class="block text-slate-300 font-semibold mb-2">
+                             Prix (DH)
                         </label>
 
                         <input
@@ -152,42 +144,41 @@
                             step="0.01"
                             name="price"
                             value="{{ old('price') }}"
-                            class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
                             placeholder="0"
+                            class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-500"
                         >
 
                     </div>
 
-                    <!-- Capacité -->
                     <div>
 
-                        <label class="block font-semibold mb-2">
-                            Capacité
+                        <label class="block text-slate-300 font-semibold mb-2">
+                             Capacité
                         </label>
 
                         <input
                             type="number"
                             name="capacity"
                             value="{{ old('capacity') }}"
-                            class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
                             placeholder="100"
+                            class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500"
                         >
 
                     </div>
 
                 </div>
 
-                <!-- Boutons -->
+
                 <div class="flex justify-between mt-8">
 
                     <a href="{{ route('events.index') }}"
-                       class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg transition">
-                        Retour
+                       class="px-6 py-3 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-semibold transition duration-300">
+                        ← Retour
                     </a>
 
                     <button
                         type="submit"
-                        class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition">
+                        class="bg-gradient-to-r from-violet-600 to-pink-600 hover:scale-105 transition duration-300 text-white px-8 py-3 rounded-xl font-bold shadow-lg">
                         Créer l'événement
                     </button>
 
