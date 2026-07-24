@@ -16,8 +16,9 @@
 
         <div>
             <h1 class="text-3xl font-bold text-green-700">
-                 BDE Events
+                🎓 BDE Events
             </h1>
+
             <p class="text-gray-500 mt-1">
                 Tableau de bord des événements
             </p>
@@ -66,7 +67,7 @@
                     </div>
 
                     <span class="bg-green-100 text-green-700 px-4 py-2 rounded-full font-bold">
-                        {{ $event->price }} DH
+                        {{ number_format($event->price, 2) }} DH
                     </span>
 
                 </div>
@@ -75,33 +76,60 @@
 
                 <div class="space-y-4">
 
-                    <div class="flex items-center justify-between">
+                    <div class="flex justify-between">
                         <span class="text-gray-500">📅 Date</span>
                         <span class="font-semibold">{{ $event->date }}</span>
                     </div>
 
-                    <div class="flex items-center justify-between">
+                    <div class="flex justify-between">
                         <span class="text-gray-500">🕒 Heure</span>
                         <span class="font-semibold">{{ $event->time }}</span>
                     </div>
 
-                    <div class="flex items-center justify-between">
+                    <div class="flex justify-between">
                         <span class="text-gray-500">📍 Lieu</span>
                         <span class="font-semibold">{{ $event->location }}</span>
                     </div>
 
-                    <div class="flex items-center justify-between">
+                    <div class="flex justify-between">
                         <span class="text-gray-500">👥 Capacité</span>
                         <span class="font-semibold">{{ $event->capacity }} places</span>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">🎟 Réservations</span>
+                        <span class="font-semibold">
+                            {{ $event->reservations_count }}
+                        </span>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <span class="text-green-600 font-bold">
+                            ✅ Places restantes
+                        </span>
+
+                        <span class="font-bold text-green-600">
+                            {{ $event->capacity - $event->reservations_count }}
+                        </span>
                     </div>
 
                 </div>
 
                 <div class="mt-6 text-right">
 
-                    <span class="inline-block bg-blue-100 text-blue-700 px-4 py-2 rounded-lg font-semibold">
-                        📌 Événement disponible
-                    </span>
+                    @if(($event->capacity - $event->reservations_count) > 0)
+
+                        <span class="inline-block bg-green-100 text-green-700 px-4 py-2 rounded-lg font-semibold">
+                            🟢 Places disponibles
+                        </span>
+
+                    @else
+
+                        <span class="inline-block bg-red-100 text-red-700 px-4 py-2 rounded-lg font-semibold">
+                            🔴 Complet
+                        </span>
+
+                    @endif
 
                 </div>
 
@@ -122,7 +150,7 @@
             </p>
 
             <a href="{{ route('events.create') }}"
-               class="inline-block mt-8 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold">
+               class="inline-block mt-8 bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-semibold">
                 + Créer un événement
             </a>
 

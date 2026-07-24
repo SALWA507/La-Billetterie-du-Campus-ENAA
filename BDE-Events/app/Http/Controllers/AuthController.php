@@ -21,11 +21,14 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
 
-            $request->session()->regenerate();
+    $request->session()->regenerate();
 
-            return redirect()->intended('/');
+    if (Auth::user()->role === 'admin') {
+        return redirect()->route('admin.dashboard');
+    }
 
-        }
+    return redirect()->route('student.events');
+}
 
         return back()->withErrors([
             'email' => 'Email ou mot de passe incorrect.',

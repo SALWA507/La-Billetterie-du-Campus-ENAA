@@ -8,13 +8,12 @@ use Illuminate\Http\Request;
 class EventController extends Controller
 {
 
-    public function index()
-    {
-        $events = Event::all();
+   public function index()
+{
+    $events = Event::withCount('reservations')->get();
 
-        return view('admin.events.index', compact('events'));
-    }
-
+    return view('admin.events.index', compact('events'));
+}
 
     public function create()
     {
