@@ -7,21 +7,13 @@ use App\Http\Controllers\EventController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\ReservationController;
 
-/*
-|--------------------------------------------------------------------------
-| Authentication
-|--------------------------------------------------------------------------
-*/
+
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-/*
-|--------------------------------------------------------------------------
-| Student
-|--------------------------------------------------------------------------
-*/
+
 
 Route::get('/events', [StudentController::class, 'index'])
     ->name('student.events');
@@ -29,11 +21,8 @@ Route::get('/events', [StudentController::class, 'index'])
 Route::post('/events/{event}/reserve', [ReservationController::class, 'store'])
     ->name('reservations.store');
 
-/*
-|--------------------------------------------------------------------------
-| Admin
-|--------------------------------------------------------------------------
-*/
+ Route::get('/mes-billets', [ReservationController::class, 'myTickets'])
+    ->name('tickets.index');
 
 Route::middleware('isAdmin')->group(function () {
 
@@ -48,4 +37,5 @@ Route::middleware('isAdmin')->group(function () {
 
     Route::post('/admin/events', [EventController::class, 'store'])
         ->name('events.store');
+
 });

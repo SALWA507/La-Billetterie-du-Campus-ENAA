@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
+
 class ReservationController extends Controller
 {
     public function store(Event $event)
@@ -38,4 +39,12 @@ class ReservationController extends Controller
 
         return back()->with('success', 'Réservation effectuée avec succès.');
     }
+   public function myTickets()
+{
+    $reservations = \App\Models\Reservation::with('event')
+        ->where('user_id', Auth::id())
+        ->get();
+
+    return view('student.tickets', compact('reservations'));
+}
 }
