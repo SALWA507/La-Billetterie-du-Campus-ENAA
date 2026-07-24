@@ -8,24 +8,24 @@
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body class="bg-gray-100">
+<body class="bg-slate-950 text-white">
 
-<!-- Header -->
-<header class="bg-white shadow-md">
+
+<header class="bg-slate-900/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
     <div class="max-w-7xl mx-auto flex justify-between items-center px-8 py-5">
 
         <div>
-            <h1 class="text-3xl font-bold text-green-700">
+            <h1 class="text-3xl font-bold text-orange-500">
                 🎓 BDE Events
             </h1>
 
-            <p class="text-gray-500 mt-1">
+           <p class="text-slate-400 mt-1">
                 Tableau de bord des événements
             </p>
         </div>
 
         <a href="{{ route('events.create') }}"
-           class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-semibold transition">
+           class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-xl font-semibold transition duration-300">
             + Créer un événement
         </a>
 
@@ -35,12 +35,12 @@
 <div class="max-w-7xl mx-auto py-10 px-6">
 
     @if(session('success'))
-        <div class="bg-green-100 border border-green-300 text-green-700 p-4 rounded-lg mb-8">
-            {{ session('success') }}
-        </div>
-    @endif
+    <div class="bg-emerald-500/20 border border-emerald-500 text-emerald-300 p-4 rounded-xl mb-8 shadow">
+        {{ session('success') }}
+    </div>
+@endif
 
-    <h2 class="text-4xl font-bold text-gray-800 mb-8">
+    <h2 class="text-4xl font-bold text-white mb-8">
         Liste des événements
     </h2>
 
@@ -48,7 +48,7 @@
 
         @forelse($events as $event)
 
-        <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition duration-300">
+       <div class="bg-slate-900 border border-slate-800 rounded-2xl shadow-xl hover:shadow-orange-500/30 hover:-translate-y-2 transition-all duration-300">
 
             <div class="p-6">
 
@@ -56,61 +56,60 @@
 
                     <div>
 
-                        <h3 class="text-2xl font-bold text-gray-800">
+                       <h3 class="text-2xl font-bold text-white">
                             {{ $event->title }}
                         </h3>
 
-                        <p class="text-gray-500 mt-2">
+                       <p class="text-slate-400 mt-2">
                             {{ $event->description }}
                         </p>
 
                     </div>
 
-                    <span class="bg-green-100 text-green-700 px-4 py-2 rounded-full font-bold">
-                        {{ number_format($event->price, 2) }} DH
-                    </span>
-
+                    <span class="bg-gradient-to-r from-orange-500 to-amber-500 text-white px-4 py-2 rounded-full font-bold shadow">
+     {{ number_format($event->price, 2) }} DH
+</span>
                 </div>
 
-                <hr class="my-5">
+                <hr class="my-5 border-slate-700">
 
                 <div class="space-y-4">
 
                     <div class="flex justify-between">
-                        <span class="text-gray-500">📅 Date</span>
-                        <span class="font-semibold">{{ $event->date }}</span>
+                        <span class="text-slate-400">📅 Date</span>
+                       <span class="font-semibold text-white">{{ $event->date }}</span>
                     </div>
 
                     <div class="flex justify-between">
-                        <span class="text-gray-500">🕒 Heure</span>
-                        <span class="font-semibold">{{ $event->time }}</span>
+                        <span class="text-slate-400">🕒 Heure</span>
+                        <span class="font-semibold text-white">{{ $event->time }}</span>
                     </div>
 
                     <div class="flex justify-between">
-                        <span class="text-gray-500">📍 Lieu</span>
-                        <span class="font-semibold">{{ $event->location }}</span>
+                        <span class="text-slate-400">📍 Lieu</span>
+                        <span class="font-semibold text-white">{{ $event->location }}</span>
                     </div>
 
                     <div class="flex justify-between">
-                        <span class="text-gray-500">👥 Capacité</span>
-                        <span class="font-semibold">{{ $event->capacity }} places</span>
+                        <span class="text-slate-400">👥 Capacité</span>
+                        <span class="font-semibold text-white">{{ $event->capacity }} places</span>
                     </div>
 
                     <div class="flex justify-between">
-                        <span class="text-gray-500">🎟 Réservations</span>
-                        <span class="font-semibold">
+                        <span class="text-slate-400">🎟 Réservations</span>
+                        <span class="font-semibold text-white">
                             {{ $event->reservations_count }}
                         </span>
                     </div>
 
                     <div class="flex justify-between">
-                        <span class="text-green-600 font-bold">
-                            ✅ Places restantes
-                        </span>
+                       <span class="text-orange-400 font-bold">
+     Places restantes
+</span>
 
-                        <span class="font-bold text-green-600">
-                            {{ $event->capacity - $event->reservations_count }}
-                        </span>
+<span class="font-bold text-orange-400">
+    {{ $event->capacity - $event->reservations_count }}
+</span>
                     </div>
 
                 </div>
@@ -119,16 +118,15 @@
 
                     @if(($event->capacity - $event->reservations_count) > 0)
 
-                        <span class="inline-block bg-green-100 text-green-700 px-4 py-2 rounded-lg font-semibold">
-                            🟢 Places disponibles
-                        </span>
-
+                     <span class="inline-block bg-gradient-to-r from-orange-500 to-amber-500 text-white px-4 py-2 rounded-full font-semibold shadow">
+     Places disponibles
+</span>
                     @else
 
-                        <span class="inline-block bg-red-100 text-red-700 px-4 py-2 rounded-lg font-semibold">
-                            🔴 Complet
-                        </span>
 
+            <span class="inline-block bg-gradient-to-r from-orange-500 to-amber-500 text-white px-4 py-2 rounded-full font-semibold shadow">
+    complete
+        </span>
                     @endif
 
                 </div>
@@ -139,18 +137,18 @@
 
         @empty
 
-        <div class="col-span-2 bg-white rounded-2xl shadow-lg py-16 text-center">
+       <div class="col-span-2 bg-slate-900 border border-slate-800 rounded-2xl shadow-xl py-16 text-center">
 
-            <h2 class="text-3xl font-bold text-gray-700">
+            <h2 class="text-3xl font-bold text-white">
                 Aucun événement disponible
             </h2>
 
-            <p class="text-gray-500 mt-3">
+            <p class="text-slate-400 mt-3">
                 Cliquez sur le bouton ci-dessous pour créer votre premier événement.
             </p>
 
-            <a href="{{ route('events.create') }}"
-               class="inline-block mt-8 bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-semibold">
+           <a href="{{ route('events.create') }}"
+   class="inline-block mt-8 bg-gradient-to-r from-orange-500 to-amber-500 hover:scale-105 text-white px-6 py-3 rounded-xl font-semibold transition-all duration-300 shadow-lg">
                 + Créer un événement
             </a>
 

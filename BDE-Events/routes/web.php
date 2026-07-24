@@ -18,11 +18,15 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/events', [StudentController::class, 'index'])
     ->name('student.events');
 
-Route::post('/events/{event}/reserve', [ReservationController::class, 'store'])
+
+Route::middleware('auth')->group(function () {
+
+    Route::get('/mes-billets', [ReservationController::class, 'myTickets'])
+        ->name('tickets.index');
+        Route::post('/events/{event}/reserve', [ReservationController::class, 'store'])
     ->name('reservations.store');
 
- Route::get('/mes-billets', [ReservationController::class, 'myTickets'])
-    ->name('tickets.index');
+});
 
 Route::middleware('isAdmin')->group(function () {
 

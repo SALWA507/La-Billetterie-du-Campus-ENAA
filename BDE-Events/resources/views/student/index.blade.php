@@ -25,16 +25,24 @@
             </p>
         </div>
 
-        <form action="{{ route('logout') }}" method="POST">
-            @csrf
+       <div class="flex items-center gap-4">
 
-            <button
-                type="submit"
-                class="bg-red-600 hover:bg-red-700 px-5 py-2 rounded-lg text-white font-semibold">
-                Déconnexion
-            </button>
+    <a href="{{ route('tickets.index') }}"
+       class="bg-white text-blue-600 hover:bg-gray-100 px-5 py-2 rounded-lg font-semibold">
+        🎫 Mes Billets
+    </a>
 
-        </form>
+    <form action="{{ route('logout') }}" method="POST">
+        @csrf
+
+        <button
+            type="submit"
+            class="bg-red-600 hover:bg-red-700 px-5 py-2 rounded-lg text-white font-semibold">
+            Déconnexion
+        </button>
+    </form>
+
+</div>
 
     </div>
 
