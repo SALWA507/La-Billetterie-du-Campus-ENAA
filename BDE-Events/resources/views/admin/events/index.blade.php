@@ -131,6 +131,27 @@
     @endif
 
 </div>
+<div class="mt-6 flex gap-3">
+
+    <!-- Modifier -->
+    <a href="{{ route('events.edit', $event) }}"
+       class="flex-1 text-center bg-gradient-to-r from-violet-600 to-pink-600 hover:opacity-90 text-white py-3 rounded-xl font-semibold transition">
+        ✏ Modifier
+    </a>
+
+    <!-- Supprimer -->
+    <form action="{{ route('events.destroy', $event) }}" method="POST" class="flex-1">
+        @csrf
+        @method('DELETE')
+
+        <button
+            onclick="return confirm('Voulez-vous vraiment supprimer cet événement ?')"
+            class="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-xl font-semibold transition">
+            🗑 Supprimer
+        </button>
+    </form>
+
+</div>
 
 </div>
 

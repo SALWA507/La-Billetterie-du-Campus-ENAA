@@ -38,4 +38,34 @@ class EventController extends Controller
         return redirect()->route('events.index')
                          ->with('success', 'Événement créé avec succès.');
     }
+    public function edit(Event $event)
+{
+    return view('admin.events.edit', compact('event'));
+}
+
+public function update(Request $request, Event $event)
+{
+    $validated = $request->validate([
+        'title' => 'required|string|max:255',
+        'description' => 'required',
+        'date' => 'required|date',
+        'time' => 'required',
+        'location' => 'required',
+        'price' => 'required|numeric|min:0',
+        'capacity' => 'required|integer|min:1',
+    ]);
+
+    $event->update($validated);
+
+    return redirect()->route('events.index')
+        ->with('success', 'Événement modifié avec succès.');
+}
+
+public function destroy(Event $event)
+{
+    $event->delete();
+
+    return redirect()->route('events.index')
+        ->with('success', 'Événement supprimé avec succès.');
+}
 }
