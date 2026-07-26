@@ -113,7 +113,6 @@ public/
 ```
 
 ---
-
 # Auteur
 
 **Salwa Amzane**
