@@ -25,6 +25,8 @@ Route::middleware('auth')->group(function () {
         ->name('tickets.index');
         Route::post('/events/{event}/reserve', [ReservationController::class, 'store'])
     ->name('reservations.store');
+    Route::delete('/reservations/{reservation}', [ReservationController::class, 'destroy'])
+    ->name('reservations.destroy');
 
 });
 

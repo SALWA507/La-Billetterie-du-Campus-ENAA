@@ -8,7 +8,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
-
 class ReservationController extends Controller
 {
     public function store(Event $event)
@@ -46,5 +45,16 @@ class ReservationController extends Controller
         ->get();
 
     return view('student.tickets', compact('reservations'));
+}
+public function destroy(Reservation $reservation)
+{
+    if ($reservation->user_id != Auth::id()) {
+        abort(403);
+    }
+
+    $reservation->delete();
+
+    return redirect()->route('tickets.index')
+        ->with('success', 'Réservation annulée avec succès.');
 }
 }

@@ -100,9 +100,23 @@
 
             </div>
 
-     
+
 
             <div class="mt-8 bg-slate-800 border border-violet-500 rounded-2xl p-6 text-center">
+                <form action="{{ route('reservations.destroy', $reservation) }}"
+      method="POST"
+      class="mt-6">
+
+    @csrf
+    @method('DELETE')
+
+    <button
+        onclick="return confirm('Voulez-vous vraiment annuler cette réservation ?')"
+        class="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-xl font-semibold transition">
+        ❌ Annuler la réservation
+    </button>
+
+</form>
 
                 <p class="text-violet-300 uppercase tracking-widest text-sm">
                     Numéro de réservation
