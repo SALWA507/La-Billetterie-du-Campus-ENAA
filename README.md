@@ -27,18 +27,17 @@ Application web développée avec Laravel permettant la gestion des événements
 
 ## Diagramme de cas d'utilisation (Use Case)
 
-![Use Case](images/usecase.png)
-
+![Use Case](BDE-Events/images/usecase.png)
 ---
 
 ## Diagramme de classes
 
-![Diagramme de classes](images/diagramm-classe.png)
+![Diagramme de classes](BDE-Events/images/diagramm-classe.png)
 
 ---
 # 🗂️ ERD (Entity Relationship Diagram)
 
-![ERD](images/erd.png)
+![ERD](BDE-Events/images/erd.png)
 ---
 
 # Technologies utilisées
