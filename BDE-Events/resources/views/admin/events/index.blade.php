@@ -47,8 +47,8 @@
 
         @forelse($events as $event)
 
-       <div class="bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-700 rounded-2xl shadow-xl">
-            <div class="p-6">
+       <div class="bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-700 rounded-2xl shadow-xl h-full flex flex-col">
+    <div class="p-6 flex flex-col flex-1">
 
                 <div class="flex justify-between items-start">
 
@@ -113,7 +113,7 @@
 
 </div>
 
-<div class="mt-8 text-right">
+<div class="mt-auto pt-8 text-right">
 
     @if(($event->capacity - $event->reservations_count) > 0)
 
@@ -133,13 +133,11 @@
 </div>
 <div class="mt-6 flex gap-3">
 
-    <!-- Modifier -->
     <a href="{{ route('events.edit', $event) }}"
        class="flex-1 text-center bg-gradient-to-r from-violet-600 to-pink-600 hover:opacity-90 text-white py-3 rounded-xl font-semibold transition">
         ✏ Modifier
     </a>
 
-    <!-- Supprimer -->
     <form action="{{ route('events.destroy', $event) }}" method="POST" class="flex-1">
         @csrf
         @method('DELETE')
