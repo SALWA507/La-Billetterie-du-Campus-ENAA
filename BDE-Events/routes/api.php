@@ -1,42 +1,64 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+
 use App\Http\Controllers\Api\AuthApiController;
 use App\Http\Controllers\Api\EventApiController;
 use App\Http\Controllers\Api\ReservationApiController;
+use App\Http\Controllers\Api\TicketApiController;
+
+
 Route::post('/login', [AuthApiController::class, 'login']);
 
 Route::middleware('auth:sanctum')->group(function () {
 
-    // Auth
     Route::post('/logout', [AuthApiController::class, 'logout']);
+
     Route::get('/user', [AuthApiController::class, 'user']);
 
-    // Events accessibles aux utilisateurs connectés
     Route::get('/events', [EventApiController::class, 'index']);
+
     Route::get('/events/{event}', [EventApiController::class, 'show']);
 
-    // Events réservés à l'admin
     Route::middleware('isAdmin')->group(function () {
 
         Route::post('/events', [EventApiController::class, 'store']);
+
         Route::put('/events/{event}', [EventApiController::class, 'update']);
+
         Route::delete('/events/{event}', [EventApiController::class, 'destroy']);
 
     });
 
-});
-Route::middleware('auth:sanctum')->group(function () {
+    Route::get(
+        '/reservations',
+        [ReservationApiController::class, 'index']
+    );
 
-    Route::post('/logout', [AuthApiController::class, 'logout']);
+    Route::post(
+        '/events/{event}/reservations',
+        [ReservationApiController::class, 'store']
+    );
 
-    Route::get('/user', [AuthApiController::class, 'user']);
+    Route::get(
+        '/reservations/{reservation}',
+        [ReservationApiController::class, 'show']
+    );
 
-    Route::get('/reservations', [ReservationApiController::class, 'index']);
+    Route::delete(
+        '/reservations/{reservation}',
+        [ReservationApiController::class, 'destroy']
+    );
 
-    Route::post('/events/{event}/reservations', [ReservationApiController::class, 'store']);
 
-    Route::get('/reservations/{reservation}', [ReservationApiController::class, 'show']);
+    Route::get(
+        '/user/tickets',
+        [TicketApiController::class, 'index']
+    );
 
-    Route::delete('/reservations/{reservation}', [ReservationApiController::class, 'destroy']);
+    Route::get(
+        '/tickets/{ticket}',
+        [TicketApiController::class, 'show']
+    );
+
 });
