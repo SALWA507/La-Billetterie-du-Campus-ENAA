@@ -7,7 +7,7 @@ use App\Models\Event;
 use App\Models\Reservation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
-
+use App\Models\Ticket;
 class ReservationApiController extends Controller
 {
     public function index()
@@ -23,7 +23,6 @@ class ReservationApiController extends Controller
     {
         $user = $request->user();
 
-        // Vérifier si l'étudiant a déjà réservé
         $existingReservation = Reservation::where('user_id', $user->id)
             ->where('event_id', $event->id)
             ->first();
@@ -34,7 +33,6 @@ class ReservationApiController extends Controller
             ], 409);
         }
 
-        // Vérifier la capacité
         $reservationsCount = $event->reservations()->count();
 
         if ($reservationsCount >= $event->capacity) {
@@ -70,4 +68,5 @@ class ReservationApiController extends Controller
             'message' => 'Réservation supprimée avec succès.'
         ]);
     }
+
 }

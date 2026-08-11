@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthApiController;
 use App\Http\Controllers\Api\EventApiController;
-
+use App\Http\Controllers\Api\ReservationApiController;
 Route::post('/login', [AuthApiController::class, 'login']);
 
 Route::middleware('auth:sanctum')->group(function () {
@@ -24,4 +24,19 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('/events/{event}', [EventApiController::class, 'destroy']);
 
     });
+
+});
+Route::middleware('auth:sanctum')->group(function () {
+
+    Route::post('/logout', [AuthApiController::class, 'logout']);
+
+    Route::get('/user', [AuthApiController::class, 'user']);
+
+    Route::get('/reservations', [ReservationApiController::class, 'index']);
+
+    Route::post('/events/{event}/reservations', [ReservationApiController::class, 'store']);
+
+    Route::get('/reservations/{reservation}', [ReservationApiController::class, 'show']);
+
+    Route::delete('/reservations/{reservation}', [ReservationApiController::class, 'destroy']);
 });
