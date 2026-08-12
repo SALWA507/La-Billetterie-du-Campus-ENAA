@@ -3,8 +3,8 @@ import api from "../services/api";
 
 function Tickets() {
     const [tickets, setTickets] = useState([]);
-    const [message, setMessage] = useState("");
     const [loading, setLoading] = useState(true);
+    const [message, setMessage] = useState("");
 
     useEffect(() => {
         getTickets();
@@ -14,13 +14,15 @@ function Tickets() {
         try {
             const response = await api.get("/user/tickets");
 
+            console.log("Tickets:", response.data);
+
             setTickets(response.data.tickets || []);
         } catch (error) {
             console.error(error);
 
             setMessage(
                 error.response?.data?.message ||
-                "Impossible de récupérer vos tickets."
+                "Erreur lors du chargement des tickets."
             );
         } finally {
             setLoading(false);
@@ -43,21 +45,25 @@ function Tickets() {
                 tickets.map((ticket) => (
                     <div key={ticket.id}>
 
-                        <h2>🎟️ Ticket</h2>
+                        <h2>🎟️ {ticket.ticket_code}</h2>
 
                         <p>
-                            <strong>Code :</strong>{" "}
-                            {ticket.ticket_code}
+                            Réservation : {ticket.reservation_id}
                         </p>
 
                         <p>
-                            <strong>Réservation :</strong>{" "}
-                            {ticket.reservation_id}
+                            Événement :{" "}
+                            {ticket.event?.title || "Non disponible"}
                         </p>
 
                         <p>
-                            <strong>Événement :</strong>{" "}
-                            {ticket.event?.title || "Événement"}
+                            Date :{" "}
+                            {ticket.event?.date || "Non disponible"}
+                        </p>
+
+                        <p>
+                            Lieu :{" "}
+                            {ticket.event?.location || "Non disponible"}
                         </p>
 
                         <hr />
