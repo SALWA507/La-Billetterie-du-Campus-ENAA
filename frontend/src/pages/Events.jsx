@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import api from "../services/api";
+import Navbar from "../components/Navbar";
 
 function Events() {
     const [events, setEvents] = useState([]);
@@ -27,7 +28,6 @@ function Events() {
 
             setMessage(response.data.message);
 
-            // إعادة تحميل الأحداث
             getEvents();
 
         } catch (error) {
@@ -41,37 +41,49 @@ function Events() {
     };
 
     return (
-        <div>
-            <h1>Événements BDE</h1>
+        <>
+            <Navbar />
 
-            {message && <p>{message}</p>}
+            <div>
+                <h1>Événements BDE</h1>
 
-            {events.map((event) => (
-                <div key={event.id}>
+                {message && <p>{message}</p>}
 
-                    <h2>{event.title}</h2>
+                {events.map((event) => (
+                    <div key={event.id}>
 
-                    <p>{event.description}</p>
+                        <h2>{event.title}</h2>
 
-                    <p>📅 {event.date} — {event.time}</p>
+                        <p>{event.description}</p>
 
-                    <p>📍 {event.location}</p>
+                        <p>
+                            📅 {event.date} — {event.time}
+                        </p>
 
-                    <p>💰 {event.price} DH</p>
+                        <p>
+                            📍 {event.location}
+                        </p>
 
-                    <p>👥 Capacité : {event.capacity}</p>
+                        <p>
+                            💰 {event.price} DH
+                        </p>
 
-                    <button
-                        onClick={() => handleReservation(event.id)}
-                    >
-                        Réserver
-                    </button>
+                        <p>
+                            👥 Capacité : {event.capacity}
+                        </p>
 
-                    <hr />
+                        <button
+                            onClick={() => handleReservation(event.id)}
+                        >
+                            Réserver
+                        </button>
 
-                </div>
-            ))}
-        </div>
+                        <hr />
+
+                    </div>
+                ))}
+            </div>
+        </>
     );
 }
 

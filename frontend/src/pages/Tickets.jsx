@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import api from "../services/api";
+import Navbar from "../components/Navbar";
 
 function Tickets() {
     const [tickets, setTickets] = useState([]);
@@ -34,44 +35,48 @@ function Tickets() {
     }
 
     return (
-        <div>
-            <h1>🎟️ Mes Tickets</h1>
+        <>
+            <Navbar />
 
-            {message && <p>{message}</p>}
+            <div>
+                <h1>🎟️ Mes Tickets</h1>
 
-            {tickets.length === 0 ? (
-                <p>Vous n'avez aucun ticket.</p>
-            ) : (
-                tickets.map((ticket) => (
-                    <div key={ticket.id}>
+                {message && <p>{message}</p>}
 
-                        <h2>🎟️ {ticket.ticket_code}</h2>
+                {tickets.length === 0 ? (
+                    <p>Vous n'avez aucun ticket.</p>
+                ) : (
+                    tickets.map((ticket) => (
+                        <div key={ticket.id}>
 
-                        <p>
-                            Réservation : {ticket.reservation_id}
-                        </p>
+                            <h2>🎟️ {ticket.ticket_code}</h2>
 
-                        <p>
-                            Événement :{" "}
-                            {ticket.event?.title || "Non disponible"}
-                        </p>
+                            <p>
+                                Réservation : {ticket.reservation_id}
+                            </p>
 
-                        <p>
-                            Date :{" "}
-                            {ticket.event?.date || "Non disponible"}
-                        </p>
+                            <p>
+                                Événement :{" "}
+                                {ticket.event?.title || "Non disponible"}
+                            </p>
 
-                        <p>
-                            Lieu :{" "}
-                            {ticket.event?.location || "Non disponible"}
-                        </p>
+                            <p>
+                                Date :{" "}
+                                {ticket.event?.date || "Non disponible"}
+                            </p>
 
-                        <hr />
+                            <p>
+                                Lieu :{" "}
+                                {ticket.event?.location || "Non disponible"}
+                            </p>
 
-                    </div>
-                ))
-            )}
-        </div>
+                            <hr />
+
+                        </div>
+                    ))
+                )}
+            </div>
+        </>
     );
 }
 
