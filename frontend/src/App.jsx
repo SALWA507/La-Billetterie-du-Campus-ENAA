@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Login from "./pages/Login";
 import Events from "./pages/Events";
 import Tickets from "./pages/Tickets";
+import AdminDashboard from "./pages/AdminDashboard";
 
 function App() {
     const token = localStorage.getItem("token");
@@ -19,7 +20,7 @@ function App() {
                     }
                 />
 
-                {/* Events */}
+                {/* Student - Events */}
                 <Route
                     path="/events"
                     element={
@@ -27,7 +28,7 @@ function App() {
                     }
                 />
 
-                {/* Tickets */}
+                {/* Student - Tickets */}
                 <Route
                     path="/tickets"
                     element={
@@ -35,11 +36,23 @@ function App() {
                     }
                 />
 
-                {/* Page par défaut */}
+                {/* Admin Dashboard */}
+                <Route
+                    path="/admin/dashboard"
+                    element={
+                        token
+                            ? <AdminDashboard />
+                            : <Navigate to="/login" />
+                    }
+                />
+
+                {/* Default */}
                 <Route
                     path="/"
                     element={
-                        <Navigate to={token ? "/events" : "/login"} />
+                        <Navigate
+                            to={token ? "/events" : "/login"}
+                        />
                     }
                 />
 

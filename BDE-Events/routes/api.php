@@ -6,7 +6,7 @@ use App\Http\Controllers\Api\AuthApiController;
 use App\Http\Controllers\Api\EventApiController;
 use App\Http\Controllers\Api\ReservationApiController;
 use App\Http\Controllers\Api\TicketApiController;
-
+use App\Http\Controllers\Api\AdminApiController;
 
 Route::post('/login', [AuthApiController::class, 'login']);
 
@@ -27,7 +27,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('/events/{event}', [EventApiController::class, 'update']);
 
         Route::delete('/events/{event}', [EventApiController::class, 'destroy']);
-
+Route::get('/admin/dashboard', [AdminApiController::class, 'dashboard']);
     });
 
     Route::get(
