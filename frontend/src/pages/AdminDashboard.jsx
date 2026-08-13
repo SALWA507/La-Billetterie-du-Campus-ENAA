@@ -1,6 +1,12 @@
 import { useEffect, useState } from "react";
-import { CalendarDays, Ticket, Users, LogOut } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import {
+    CalendarDays,
+    Ticket,
+    Users,
+    ArrowRight,
+    LogOut,
+} from "lucide-react";
 import api from "../services/api";
 
 function AdminDashboard() {
@@ -23,7 +29,14 @@ function AdminDashboard() {
         try {
             const response = await api.get("/admin/dashboard");
 
-            setStats(response.data);
+            console.log("Dashboard:", response.data);
+
+            setStats({
+                eventsCount: response.data.eventsCount || 0,
+                reservationsCount: response.data.reservationsCount || 0,
+                studentsCount: response.data.studentsCount || 0,
+            });
+
         } catch (error) {
             console.error(error);
 
@@ -40,7 +53,7 @@ function AdminDashboard() {
         localStorage.removeItem("token");
         localStorage.removeItem("user");
 
-        window.location.href = "/login";
+        navigate("/login");
     };
 
     if (loading) {
@@ -56,8 +69,8 @@ function AdminDashboard() {
     return (
         <div className="min-h-screen bg-slate-50">
 
-            {/* Header */}
-            <header className="bg-white border-b border-slate-200">
+            {/* Navbar */}
+            <nav className="bg-white border-b border-slate-200">
                 <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
 
                     <div>
@@ -65,7 +78,7 @@ function AdminDashboard() {
                             BDE<span className="text-blue-600">Events</span>
                         </h1>
 
-                        <p className="text-sm text-slate-500 mt-1">
+                        <p className="text-sm text-slate-400">
                             Administration
                         </p>
                     </div>
@@ -79,28 +92,32 @@ function AdminDashboard() {
                     </button>
 
                 </div>
-            </header>
+            </nav>
 
-            {/* Content */}
+            {/* Main */}
             <main className="max-w-7xl mx-auto px-6 py-10">
 
+                {/* Header */}
                 <div className="mb-8">
+
                     <h2 className="text-3xl font-bold text-slate-900">
                         Dashboard
                     </h2>
 
-                    <p className="text-slate-500 mt-2">
-                        Vue d'ensemble de la plateforme BDE Events.
+                    <p className="mt-2 text-slate-500">
+                        Vue générale de la plateforme BDE Events.
                     </p>
+
                 </div>
 
+                {/* Error */}
                 {message && (
                     <div className="mb-6 rounded-xl bg-red-50 border border-red-100 px-4 py-3 text-red-600">
                         {message}
                     </div>
                 )}
 
-                {/* Statistics */}
+                {/* Stats */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 
                     {/* Events */}
@@ -113,7 +130,7 @@ function AdminDashboard() {
                                     Événements
                                 </p>
 
-                                <p className="text-3xl font-bold text-slate-900 mt-2">
+                                <p className="mt-2 text-3xl font-bold text-slate-900">
                                     {stats.eventsCount}
                                 </p>
                             </div>
@@ -136,7 +153,7 @@ function AdminDashboard() {
                                     Réservations
                                 </p>
 
-                                <p className="text-3xl font-bold text-slate-900 mt-2">
+                                <p className="mt-2 text-3xl font-bold text-slate-900">
                                     {stats.reservationsCount}
                                 </p>
                             </div>
@@ -159,7 +176,7 @@ function AdminDashboard() {
                                     Étudiants
                                 </p>
 
-                                <p className="text-3xl font-bold text-slate-900 mt-2">
+                                <p className="mt-2 text-3xl font-bold text-slate-900">
                                     {stats.studentsCount}
                                 </p>
                             </div>
@@ -174,26 +191,83 @@ function AdminDashboard() {
 
                 </div>
 
-                {/* Event management */}
-                <div className="mt-10 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                {/* Quick actions */}
+                <div className="mt-10">
 
-                    <div className="flex items-center justify-between">
+                    <h3 className="text-xl font-bold text-slate-900 mb-5">
+                        Gestion
+                    </h3>
 
-                        <div>
-                            <h3 className="text-xl font-bold text-slate-900">
-                                Gestion des événements
-                            </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-                            <p className="text-sm text-slate-500 mt-1">
-                                Gérez les événements du campus.
-                            </p>
-                        </div>
-
+                        {/* Events */}
                         <button
                             onClick={() => navigate("/admin/events")}
-                            className="px-5 py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition"
+                            className="bg-white rounded-2xl border border-slate-200 p-6 text-left hover:shadow-md hover:border-blue-200 transition group"
                         >
-                            Gérer les événements
+
+                            <div className="flex items-center justify-between">
+
+                                <div className="flex items-center gap-4">
+
+                                    <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                                        <CalendarDays size={23} />
+                                    </div>
+
+                                    <div>
+                                        <h4 className="font-bold text-slate-900">
+                                            Gérer les événements
+                                        </h4>
+
+                                        <p className="text-sm text-slate-500 mt-1">
+                                            Créer, modifier ou supprimer un événement.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                                <ArrowRight
+                                    size={20}
+                                    className="text-slate-400 group-hover:text-blue-600 group-hover:translate-x-1 transition"
+                                />
+
+                            </div>
+
+                        </button>
+
+                        {/* Reservations */}
+                        <button
+                            onClick={() => navigate("/admin/reservations")}
+                            className="bg-white rounded-2xl border border-slate-200 p-6 text-left hover:shadow-md hover:border-purple-200 transition group"
+                        >
+
+                            <div className="flex items-center justify-between">
+
+                                <div className="flex items-center gap-4">
+
+                                    <div className="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+                                        <Ticket size={23} />
+                                    </div>
+
+                                    <div>
+                                        <h4 className="font-bold text-slate-900">
+                                            Gérer les réservations
+                                        </h4>
+
+                                        <p className="text-sm text-slate-500 mt-1">
+                                            Consulter et gérer les réservations.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                                <ArrowRight
+                                    size={20}
+                                    className="text-slate-400 group-hover:text-purple-600 group-hover:translate-x-1 transition"
+                                />
+
+                            </div>
+
                         </button>
 
                     </div>

@@ -6,6 +6,8 @@ import Tickets from "./pages/Tickets";
 import AdminDashboard from "./pages/AdminDashboard";
 import AdminEvents from "./pages/AdminEvents";
 import CreateEvent from "./pages/CreateEvent";
+import EditEvent from "./pages/EditEvent";
+import AdminReservations from "./pages/AdminReservations";
 function App() {
     const token = localStorage.getItem("token");
 
@@ -64,6 +66,18 @@ function App() {
     path="/admin/events/create"
     element={
         token ? <CreateEvent /> : <Navigate to="/login" />
+    }
+/>
+<Route
+    path="/admin/events/:id/edit"
+    element={
+        token ? <EditEvent /> : <Navigate to="/login" />
+    }
+/>
+<Route
+    path="/admin/reservations"
+    element={
+        token ? <AdminReservations /> : <Navigate to="/login" />
     }
 />
 

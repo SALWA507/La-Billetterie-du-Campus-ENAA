@@ -251,15 +251,12 @@ function AdminEvents() {
                                         Modifier
                                     </button>
 
-                                    <button
-                                        onClick={() =>
-                                            handleDelete(event.id)
-                                        }
-                                        className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-red-50 text-red-600 font-medium hover:bg-red-100 transition"
-                                    >
-                                        <Trash2 size={17} />
-                                        Supprimer
-                                    </button>
+                                   <button
+                      onClick={() => handleDelete(event.id)}
+                      className="flex items-center gap-2 px-4 py-2 rounded-xl bg-red-50 text-red-600 hover:bg-red-100 transition"
+                          >
+                      🗑️ Supprimer
+                      </button>
 
                                 </div>
 
