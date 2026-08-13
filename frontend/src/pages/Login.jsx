@@ -23,17 +23,19 @@ function Login() {
                 password,
             });
 
-            const { token, user } = response.data;
+           const { token, user } = response.data;
 
-           localStorage.setItem("token", token);
+localStorage.setItem("token", token);
 localStorage.setItem("user", JSON.stringify(user));
 
-console.log("LOGIN SUCCESS");
-console.log("TOKEN:", localStorage.getItem("token"));
-console.log("USER:", localStorage.getItem("user"));
+console.log("User:", user);
+console.log("Token:", token);
 
-window.location.href = "/events";
-
+if (user.role === "admin") {
+    window.location.href = "/admin/dashboard";
+} else {
+    window.location.href = "/events";
+}
         } catch (error) {
             console.error(error);
 

@@ -8,8 +8,13 @@ import AdminEvents from "./pages/AdminEvents";
 import CreateEvent from "./pages/CreateEvent";
 import EditEvent from "./pages/EditEvent";
 import AdminReservations from "./pages/AdminReservations";
+
 function App() {
     const token = localStorage.getItem("token");
+    const user = JSON.parse(localStorage.getItem("user") || "null");
+
+    const isAdmin = token && user?.role === "admin";
+    const isStudent = token && user?.role === "student";
 
     return (
         <BrowserRouter>
@@ -19,7 +24,11 @@ function App() {
                 <Route
                     path="/login"
                     element={
-                        token ? <Navigate to="/events" /> : <Login />
+                        !token
+                            ? <Login />
+                            : isAdmin
+                                ? <Navigate to="/admin/dashboard" replace />
+                                : <Navigate to="/events" replace />
                     }
                 />
 
@@ -27,7 +36,11 @@ function App() {
                 <Route
                     path="/events"
                     element={
-                        token ? <Events /> : <Navigate to="/login" />
+                        isStudent
+                            ? <Events />
+                            : isAdmin
+                                ? <Navigate to="/admin/dashboard" replace />
+                                : <Navigate to="/login" replace />
                     }
                 />
 
@@ -35,7 +48,11 @@ function App() {
                 <Route
                     path="/tickets"
                     element={
-                        token ? <Tickets /> : <Navigate to="/login" />
+                        isStudent
+                            ? <Tickets />
+                            : isAdmin
+                                ? <Navigate to="/admin/dashboard" replace />
+                                : <Navigate to="/login" replace />
                     }
                 />
 
@@ -43,7 +60,11 @@ function App() {
                 <Route
                     path="/admin/dashboard"
                     element={
-                        token ? <AdminDashboard /> : <Navigate to="/login" />
+                        isAdmin
+                            ? <AdminDashboard />
+                            : isStudent
+                                ? <Navigate to="/events" replace />
+                                : <Navigate to="/login" replace />
                     }
                 />
 
@@ -51,7 +72,47 @@ function App() {
                 <Route
                     path="/admin/events"
                     element={
-                        token ? <AdminEvents /> : <Navigate to="/login" />
+                        isAdmin
+                            ? <AdminEvents />
+                            : isStudent
+                                ? <Navigate to="/events" replace />
+                                : <Navigate to="/login" replace />
+                    }
+                />
+
+                {/* Create Event */}
+                <Route
+                    path="/admin/events/create"
+                    element={
+                        isAdmin
+                            ? <CreateEvent />
+                            : isStudent
+                                ? <Navigate to="/events" replace />
+                                : <Navigate to="/login" replace />
+                    }
+                />
+
+                {/* Edit Event */}
+                <Route
+                    path="/admin/events/:id/edit"
+                    element={
+                        isAdmin
+                            ? <EditEvent />
+                            : isStudent
+                                ? <Navigate to="/events" replace />
+                                : <Navigate to="/login" replace />
+                    }
+                />
+
+                {/* Admin Reservations */}
+                <Route
+                    path="/admin/reservations"
+                    element={
+                        isAdmin
+                            ? <AdminReservations />
+                            : isStudent
+                                ? <Navigate to="/events" replace />
+                                : <Navigate to="/login" replace />
                     }
                 />
 
@@ -59,27 +120,25 @@ function App() {
                 <Route
                     path="/"
                     element={
-                        <Navigate to={token ? "/events" : "/login"} />
+                        isAdmin
+                            ? <Navigate to="/admin/dashboard" replace />
+                            : isStudent
+                                ? <Navigate to="/events" replace />
+                                : <Navigate to="/login" replace />
                     }
                 />
+
+                {/* Unknown route */}
                 <Route
-    path="/admin/events/create"
-    element={
-        token ? <CreateEvent /> : <Navigate to="/login" />
-    }
-/>
-<Route
-    path="/admin/events/:id/edit"
-    element={
-        token ? <EditEvent /> : <Navigate to="/login" />
-    }
-/>
-<Route
-    path="/admin/reservations"
-    element={
-        token ? <AdminReservations /> : <Navigate to="/login" />
-    }
-/>
+                    path="*"
+                    element={
+                        isAdmin
+                            ? <Navigate to="/admin/dashboard" replace />
+                            : isStudent
+                                ? <Navigate to="/events" replace />
+                                : <Navigate to="/login" replace />
+                    }
+                />
 
             </Routes>
         </BrowserRouter>
