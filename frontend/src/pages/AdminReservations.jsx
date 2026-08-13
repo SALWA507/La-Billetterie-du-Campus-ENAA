@@ -1,18 +1,15 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import {
-    ArrowLeft,
-    CalendarDays,
     Ticket,
-    Trash2,
     User,
-    MapPin
+    CalendarDays,
+    Trash2,
 } from "lucide-react";
+
 import api from "../services/api";
+import AdminNavbar from "../components/AdminNavbar";
 
 function AdminReservations() {
-    const navigate = useNavigate();
-
     const [reservations, setReservations] = useState([]);
     const [loading, setLoading] = useState(true);
     const [message, setMessage] = useState("");
@@ -41,21 +38,25 @@ function AdminReservations() {
         }
     };
 
-    const handleDelete = async (reservationId) => {
-        const confirmed = window.confirm(
-            "Êtes-vous sûr de vouloir supprimer cette réservation ?"
+    const handleDelete = async (id) => {
+        const confirmDelete = window.confirm(
+            "Voulez-vous vraiment supprimer cette réservation ?"
         );
 
-        if (!confirmed) {
+        if (!confirmDelete) {
             return;
         }
 
         try {
-            await api.delete(`/reservations/${reservationId}`);
+            await api.delete(`/reservations/${id}`);
+
+            setReservations(
+                reservations.filter(
+                    (reservation) => reservation.id !== id
+                )
+            );
 
             setMessage("Réservation supprimée avec succès.");
-
-            getReservations();
 
         } catch (error) {
             console.error(error);
@@ -67,215 +68,236 @@ function AdminReservations() {
         }
     };
 
-    if (loading) {
-        return (
-            <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-                <p className="text-slate-500">
-                    Chargement des réservations...
-                </p>
-            </div>
-        );
-    }
-
     return (
         <div className="min-h-screen bg-slate-50">
 
-            {/* Header */}
-            <header className="bg-white border-b border-slate-200">
-                <div className="max-w-7xl mx-auto px-6 py-5">
+            {/* Sidebar */}
+            <AdminNavbar />
 
-                    <button
-                        onClick={() => navigate("/admin/dashboard")}
-                        className="flex items-center gap-2 text-slate-500 hover:text-blue-600 transition"
-                    >
-                        <ArrowLeft size={18} />
-                        Retour au dashboard
-                    </button>
+            {/* Main content */}
+            <main className="ml-64">
 
-                </div>
-            </header>
+                <div className="max-w-7xl mx-auto px-6 py-10">
 
-            {/* Main */}
-            <main className="max-w-7xl mx-auto px-6 py-10">
+                    {/* Header */}
+                    <div className="mb-8">
 
-                {/* Title */}
-                <div className="mb-8">
+                        <div className="flex items-center gap-3">
 
-                    <div className="flex items-center gap-3">
+                            <div className="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+                                <Ticket size={25} />
+                            </div>
 
-                        <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
-                            <Ticket size={24} />
-                        </div>
+                            <div>
 
-                        <div>
-                            <h1 className="text-3xl font-bold text-slate-900">
-                                Gestion des réservations
-                            </h1>
+                                <h1 className="text-3xl font-bold text-slate-900">
+                                    Réservations
+                                </h1>
 
-                            <p className="text-slate-500 mt-1">
-                                Consultez et gérez les réservations des étudiants.
-                            </p>
-                        </div>
-
-                    </div>
-
-                </div>
-
-                {/* Message */}
-                {message && (
-                    <div className="mb-6 rounded-xl bg-blue-50 border border-blue-100 px-4 py-3 text-blue-600">
-                        {message}
-                    </div>
-                )}
-
-                {/* Empty */}
-                {reservations.length === 0 ? (
-
-                    <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center">
-
-                        <Ticket
-                            size={45}
-                            className="mx-auto text-slate-300"
-                        />
-
-                        <h2 className="mt-4 text-xl font-semibold text-slate-700">
-                            Aucune réservation
-                        </h2>
-
-                        <p className="mt-2 text-slate-400">
-                            Les réservations des étudiants apparaîtront ici.
-                        </p>
-
-                    </div>
-
-                ) : (
-
-                    /* Reservations */
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
-                        {reservations.map((reservation) => (
-
-                            <div
-                                key={reservation.id}
-                                className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 hover:shadow-md transition"
-                            >
-
-                                {/* Top */}
-                                <div className="flex items-start justify-between gap-4">
-
-                                    <div>
-
-                                        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-semibold">
-                                            <Ticket size={14} />
-                                            Réservation
-                                        </span>
-
-                                        <h2 className="mt-3 text-lg font-bold text-slate-900">
-                                            {reservation.reservation_number}
-                                        </h2>
-
-                                    </div>
-
-                                    <button
-                                        onClick={() =>
-                                            handleDelete(reservation.id)
-                                        }
-                                        className="p-2 rounded-lg text-red-500 hover:bg-red-50 transition"
-                                        title="Supprimer"
-                                    >
-                                        <Trash2 size={18} />
-                                    </button>
-
-                                </div>
-
-                                {/* Student */}
-                                <div className="mt-5 space-y-3">
-
-                                    <div className="flex items-center gap-3">
-                                        <User
-                                            size={18}
-                                            className="text-slate-400"
-                                        />
-
-                                        <div>
-                                            <p className="text-xs text-slate-400">
-                                                Étudiant
-                                            </p>
-
-                                            <p className="font-medium text-slate-800">
-                                                {reservation.user?.name ||
-                                                    "Non disponible"}
-                                            </p>
-
-                                            <p className="text-sm text-slate-500">
-                                                {reservation.user?.email ||
-                                                    "Non disponible"}
-                                            </p>
-                                        </div>
-                                    </div>
-
-                                    {/* Event */}
-                                    <div className="flex items-center gap-3">
-                                        <CalendarDays
-                                            size={18}
-                                            className="text-slate-400"
-                                        />
-
-                                        <div>
-                                            <p className="text-xs text-slate-400">
-                                                Événement
-                                            </p>
-
-                                            <p className="font-medium text-slate-800">
-                                                {reservation.event?.title ||
-                                                    "Non disponible"}
-                                            </p>
-                                        </div>
-                                    </div>
-
-                                    {/* Location */}
-                                    <div className="flex items-center gap-3">
-                                        <MapPin
-                                            size={18}
-                                            className="text-slate-400"
-                                        />
-
-                                        <div>
-                                            <p className="text-xs text-slate-400">
-                                                Lieu
-                                            </p>
-
-                                            <p className="font-medium text-slate-800">
-                                                {reservation.event?.location ||
-                                                    "Non disponible"}
-                                            </p>
-                                        </div>
-                                    </div>
-
-                                </div>
-
-                                {/* Ticket */}
-                                <div className="mt-5 pt-5 border-t border-slate-100">
-
-                                    <p className="text-xs text-slate-400">
-                                        Ticket
-                                    </p>
-
-                                    <p className="mt-1 font-mono text-sm font-semibold text-blue-600">
-                                        {reservation.ticket?.ticket_code ||
-                                            "Aucun ticket"}
-                                    </p>
-
-                                </div>
+                                <p className="text-slate-500 mt-1">
+                                    Consultez et gérez les réservations des étudiants.
+                                </p>
 
                             </div>
 
-                        ))}
+                        </div>
 
                     </div>
-                )}
+
+                    {/* Message */}
+                    {message && (
+                        <div className="mb-6 rounded-xl bg-blue-50 border border-blue-100 px-4 py-3 text-blue-600">
+                            {message}
+                        </div>
+                    )}
+
+                    {/* Loading */}
+                    {loading ? (
+
+                        <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center">
+
+                            <p className="text-slate-500">
+                                Chargement des réservations...
+                            </p>
+
+                        </div>
+
+                    ) : reservations.length === 0 ? (
+
+                        <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center">
+
+                            <Ticket
+                                size={45}
+                                className="mx-auto text-slate-300 mb-4"
+                            />
+
+                            <h2 className="text-xl font-semibold text-slate-700">
+                                Aucune réservation
+                            </h2>
+
+                            <p className="text-slate-400 mt-2">
+                                Il n'y a actuellement aucune réservation.
+                            </p>
+
+                        </div>
+
+                    ) : (
+
+                        /* Reservations table */
+                        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+
+                            <div className="overflow-x-auto">
+
+                                <table className="w-full">
+
+                                    <thead className="bg-slate-50 border-b border-slate-200">
+
+                                        <tr>
+
+                                            <th className="text-left px-6 py-4 text-sm font-semibold text-slate-600">
+                                                Étudiant
+                                            </th>
+
+                                            <th className="text-left px-6 py-4 text-sm font-semibold text-slate-600">
+                                                Événement
+                                            </th>
+
+                                            <th className="text-left px-6 py-4 text-sm font-semibold text-slate-600">
+                                                Réservation
+                                            </th>
+
+                                            <th className="text-left px-6 py-4 text-sm font-semibold text-slate-600">
+                                                Ticket
+                                            </th>
+
+                                            <th className="text-right px-6 py-4 text-sm font-semibold text-slate-600">
+                                                Action
+                                            </th>
+
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody className="divide-y divide-slate-100">
+
+                                        {reservations.map((reservation) => (
+
+                                            <tr
+                                                key={reservation.id}
+                                                className="hover:bg-slate-50 transition"
+                                            >
+
+                                                {/* Student */}
+                                                <td className="px-6 py-5">
+
+                                                    <div className="flex items-center gap-3">
+
+                                                        <div className="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center">
+                                                            <User size={18} />
+                                                        </div>
+
+                                                        <div>
+
+                                                            <p className="font-semibold text-slate-800">
+                                                                {reservation.user?.name || "Inconnu"}
+                                                            </p>
+
+                                                            <p className="text-sm text-slate-400">
+                                                                {reservation.user?.email || "-"}
+                                                            </p>
+
+                                                        </div>
+
+                                                    </div>
+
+                                                </td>
+
+                                                {/* Event */}
+                                                <td className="px-6 py-5">
+
+                                                    <div className="flex items-center gap-2">
+
+                                                        <CalendarDays
+                                                            size={18}
+                                                            className="text-blue-500"
+                                                        />
+
+                                                        <span className="font-medium text-slate-700">
+                                                            {reservation.event?.title || "Événement supprimé"}
+                                                        </span>
+
+                                                    </div>
+
+                                                </td>
+
+                                                {/* Reservation number */}
+                                                <td className="px-6 py-5">
+
+                                                    <span className="inline-flex px-3 py-1.5 rounded-lg bg-blue-50 text-blue-600 text-sm font-semibold">
+                                                        {reservation.reservation_number}
+                                                    </span>
+
+                                                </td>
+
+                                                {/* Ticket */}
+                                                <td className="px-6 py-5">
+
+                                                    {reservation.ticket ? (
+
+                                                        <span className="inline-flex px-3 py-1.5 rounded-lg bg-purple-50 text-purple-600 text-sm font-semibold">
+                                                            {reservation.ticket.ticket_code}
+                                                        </span>
+
+                                                    ) : (
+
+                                                        <span className="text-sm text-slate-400">
+                                                            Aucun ticket
+                                                        </span>
+
+                                                    )}
+
+                                                </td>
+
+                                                {/* Delete */}
+                                                <td className="px-6 py-5 text-right">
+
+                                                    <button
+                                                        onClick={() =>
+                                                            handleDelete(
+                                                                reservation.id
+                                                            )
+                                                        }
+                                                        className="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-red-600 hover:bg-red-50 transition"
+                                                    >
+
+                                                        <Trash2 size={17} />
+
+                                                        <span className="text-sm font-medium">
+                                                            Supprimer
+                                                        </span>
+
+                                                    </button>
+
+                                                </td>
+
+                                            </tr>
+
+                                        ))}
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+
+                    )}
+
+                </div>
 
             </main>
+
         </div>
     );
 }
