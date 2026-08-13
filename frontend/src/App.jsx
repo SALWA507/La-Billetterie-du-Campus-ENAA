@@ -4,7 +4,8 @@ import Login from "./pages/Login";
 import Events from "./pages/Events";
 import Tickets from "./pages/Tickets";
 import AdminDashboard from "./pages/AdminDashboard";
-
+import AdminEvents from "./pages/AdminEvents";
+import CreateEvent from "./pages/CreateEvent";
 function App() {
     const token = localStorage.getItem("token");
 
@@ -20,7 +21,7 @@ function App() {
                     }
                 />
 
-                {/* Student - Events */}
+                {/* Student Events */}
                 <Route
                     path="/events"
                     element={
@@ -28,7 +29,7 @@ function App() {
                     }
                 />
 
-                {/* Student - Tickets */}
+                {/* Student Tickets */}
                 <Route
                     path="/tickets"
                     element={
@@ -40,9 +41,15 @@ function App() {
                 <Route
                     path="/admin/dashboard"
                     element={
-                        token
-                            ? <AdminDashboard />
-                            : <Navigate to="/login" />
+                        token ? <AdminDashboard /> : <Navigate to="/login" />
+                    }
+                />
+
+                {/* Admin Events */}
+                <Route
+                    path="/admin/events"
+                    element={
+                        token ? <AdminEvents /> : <Navigate to="/login" />
                     }
                 />
 
@@ -50,11 +57,15 @@ function App() {
                 <Route
                     path="/"
                     element={
-                        <Navigate
-                            to={token ? "/events" : "/login"}
-                        />
+                        <Navigate to={token ? "/events" : "/login"} />
                     }
                 />
+                <Route
+    path="/admin/events/create"
+    element={
+        token ? <CreateEvent /> : <Navigate to="/login" />
+    }
+/>
 
             </Routes>
         </BrowserRouter>
